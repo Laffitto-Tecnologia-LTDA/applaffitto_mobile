@@ -105,6 +105,7 @@ export default ({ config }: ConfigContext): ExpoConfig => {
       './with-ios-modular-headers.js',
       './with-ios-scene-lifecycle.js',
       './with-laffitto-android.js',
+      './with-laffitto-signing.js',
     ],
   };
 };

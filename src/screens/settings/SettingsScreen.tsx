@@ -26,6 +26,8 @@ import { RecentSearches } from '@/screens/search/utils/recentSearches';
 import i18n from 'i18n';
 import { HELP_URL } from '@/constants/url';
 import { brand } from '@/config/brand';
+import { useTenantSwitcher } from '@/laffitto/tenant/useTenantSwitcher';
+import { signOut as laffittoSignOut } from '@/laffitto/session/laffittoSessionActions';
 import { openURL } from '@/utils/urlUtils';
 
 import {
@@ -195,10 +197,16 @@ const SettingsScreen = () => {
   // App Staff Laffitto: sempre a instância própria; mostra só o nome do app.
   const chatwootInstance = isChatwootCloud ? `${appName} cloud` : appName;
 
-  const accounts = useSelector(selectAccounts) || [];
+  const chatwootAccounts = useSelector(selectAccounts) || [];
+  // Camada Laffitto: a "conta" trocada aqui é o Tenant (D19).
+  const tenantSwitcher = useTenantSwitcher();
+  const accounts = tenantSwitcher.active ? tenantSwitcher.accounts : chatwootAccounts;
+  const switcherAccountId = tenantSwitcher.active
+    ? tenantSwitcher.currentAccountId
+    : activeAccountId;
 
   const activeAccountName = accounts.length
-    ? accounts.find((account: Account) => account.id === activeAccountId)?.name || ''
+    ? accounts.find((account: Account) => account.id === switcherAccountId)?.name || ''
     : '';
 
   const enableAccountSwitch = accounts.length > 1;
@@ -238,8 +246,10 @@ const SettingsScreen = () => {
     dispatch(setLocale(locale));
   };
 
-  const changeAccount = (accountId: number) => {
-    if (!switchAccount(dispatch, accountId)) return;
+  const changeAccount = async (accountId: number) => {
+    if (tenantSwitcher.active) {
+      if (!(await tenantSwitcher.change(accountId))) return;
+    } else if (!switchAccount(dispatch, accountId)) return;
     navigation.dispatch(StackActions.replace('Tab'));
   };
 
@@ -273,6 +283,8 @@ const SettingsScreen = () => {
     await dispatch(settingsActions.removeDevice({ pushToken }));
     const voipToken = getVoipToken();
     if (voipToken) await dispatch(settingsActions.removeDevice({ pushToken: voipToken }));
+    // Camada Laffitto: encerra também a sessão do Core (docs/adr/0002).
+    await dispatch(laffittoSignOut());
     dispatch(logout());
   }, [dispatch, pushToken]);
 
@@ -481,7 +493,7 @@ const SettingsScreen = () => {
       <Sheet ref={switchAccountSheetRef} detents={[0.5]}>
         <BottomSheetHeader headerText={i18n.t('SETTINGS.SWITCH_ACCOUNT')} />
         <SwitchAccount
-          currentAccountId={activeAccountId}
+          currentAccountId={switcherAccountId}
           changeAccount={changeAccount}
           accounts={accounts}
         />
@@ -530,7 +542,7 @@ const SettingsScreen = () => {
       ) : null}
       {p === 'account' ? (
         <SwitchAccount
-          currentAccountId={activeAccountId}
+          currentAccountId={switcherAccountId}
           changeAccount={changeAccount}
           accounts={accounts}
         />

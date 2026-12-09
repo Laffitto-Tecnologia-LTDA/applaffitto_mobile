@@ -1,7 +1,8 @@
 import React from 'react';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 
-import Login from '@/screens/auth/LoginScreen';
+// Camada Laffitto: login pelo Core em vez do login Chatwoot (docs/adr/0002).
+import Login from '@/laffitto/auth/LaffittoLoginScreen';
 import ForgotPassword from '@/screens/auth/ForgotPassword';
 import MFAScreen from '@/screens/auth/MFAScreen';
 

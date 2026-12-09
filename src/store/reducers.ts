@@ -29,6 +29,8 @@ import searchSlice from '@/store/search/searchSlice';
 import copilotSlice from '@/store/copilot/copilotSlice';
 import callSlice from '@/store/call/callSlice';
 import accountSlice from '@/store/account/accountSlice';
+// Camada Laffitto (docs/adr/0004)
+import laffittoSessionSlice from '@/laffitto/session/laffittoSessionSlice';
 
 export const appReducer = combineReducers({
   auth: persistedAuthSlice,
@@ -60,4 +62,5 @@ export const appReducer = combineReducers({
   copilot: copilotSlice,
   calls: callSlice,
   account: accountSlice,
+  laffitto: laffittoSessionSlice,
 });
