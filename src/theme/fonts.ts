@@ -1,13 +1,14 @@
-import Inter40020 from '@/assets/fonts/Inter-400-20.ttf';
-import Inter42020 from '@/assets/fonts/Inter-420-20.ttf';
-import Inter50024 from '@/assets/fonts/Inter-500-24.ttf';
-import Inter58024 from '@/assets/fonts/Inter-580-24.ttf';
-import Inter60020 from '@/assets/fonts/Inter-600-20.ttf';
+// App Staff Laffitto: a tipografia do painel web (Plus Jakarta Sans) entra nos
+// mesmos apelidos de fonte do Upstream ('Inter-*'), para não tocar nas classes
+// `font-inter-*` espalhadas pelas telas (docs/adr/0004).
+import JakartaRegular from '@/assets/fonts/laffitto/PlusJakartaSans_400Regular.ttf';
+import JakartaMedium from '@/assets/fonts/laffitto/PlusJakartaSans_500Medium.ttf';
+import JakartaSemiBold from '@/assets/fonts/laffitto/PlusJakartaSans_600SemiBold.ttf';
 
 export const APP_FONTS = {
-  'Inter-400-20': Inter40020,
-  'Inter-420-20': Inter42020,
-  'Inter-500-24': Inter50024,
-  'Inter-580-24': Inter58024,
-  'Inter-600-20': Inter60020,
+  'Inter-400-20': JakartaRegular,
+  'Inter-420-20': JakartaRegular,
+  'Inter-500-24': JakartaMedium,
+  'Inter-580-24': JakartaSemiBold,
+  'Inter-600-20': JakartaSemiBold,
 };

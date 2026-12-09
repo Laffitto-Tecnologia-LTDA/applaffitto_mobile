@@ -1,3 +1,4 @@
+import { brand } from '@/config/brand';
 import * as AuthSession from 'expo-auth-session';
 import * as WebBrowser from 'expo-web-browser';
 import { authActions } from '@/store/auth/authActions';
@@ -25,7 +26,7 @@ export class SsoUtils {
     try {
       // Create redirect URI with custom scheme
       const redirectUri = AuthSession.makeRedirectUri({
-        scheme: 'chatwootapp',
+        scheme: brand.scheme,
         path: 'sso/callback',
       });
 

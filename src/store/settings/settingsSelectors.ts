@@ -33,9 +33,8 @@ export const selectWebSocketUrl = createSelector(selectSettings, settings => set
 
 export const selectTheme = createSelector(selectSettings, settings => settings.theme);
 
-export const selectIsChatwootCloud = createSelector(selectSettings, settings =>
-  settings.installationUrl.includes('app.chatwoot.com'),
-);
+// App Staff Laffitto usa sempre a instância self-hosted fixa (brand.chatwootUrl).
+export const selectIsChatwootCloud = createSelector(selectSettings, () => false);
 
 export const selectChatwootVersion = createSelector(selectSettings, settings => settings.version);
 

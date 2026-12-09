@@ -25,6 +25,7 @@ import { switchAccount } from '@/utils/accountUtils';
 import { RecentSearches } from '@/screens/search/utils/recentSearches';
 import i18n from 'i18n';
 import { HELP_URL } from '@/constants/url';
+import { brand } from '@/config/brand';
 import { openURL } from '@/utils/urlUtils';
 
 import {
@@ -191,7 +192,8 @@ const SettingsScreen = () => {
     toggle: toggleWorkPreference,
   } = useWorkPreferences();
 
-  const chatwootInstance = isChatwootCloud ? `${appName} cloud` : `${appName} self-hosted`;
+  // App Staff Laffitto: sempre a instância própria; mostra só o nome do app.
+  const chatwootInstance = isChatwootCloud ? `${appName} cloud` : appName;
 
   const accounts = useSelector(selectAccounts) || [];
 
@@ -360,14 +362,18 @@ const SettingsScreen = () => {
       subtitleType: 'light',
       onPressListItem: openHelpCenter,
     },
-    {
-      hasChevron: true,
-      title: i18n.t('SETTINGS.CHAT_WITH_US'),
-      icon: <ChatwootIcon />,
-      subtitle: '',
-      subtitleType: 'light',
-      onPressListItem: () => toggleWidget(true),
-    },
+    ...(brand.features.supportWidget
+      ? [
+          {
+            hasChevron: true,
+            title: i18n.t('SETTINGS.CHAT_WITH_US'),
+            icon: <ChatwootIcon />,
+            subtitle: '',
+            subtitleType: 'light',
+            onPressListItem: () => toggleWidget(true),
+          } as GenericListType,
+        ]
+      : []),
   ];
 
   const listContent = (

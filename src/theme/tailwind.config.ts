@@ -14,6 +14,8 @@ const { plugin } = require('twrnc');
 const { appFont, useSystemFont } = require('./appFont');
 // Call screen colours the Radix palette above does not have
 const callColors = require('./colors/call');
+// Camada Laffitto: sobrescreve tokens de acento (docs/adr/0004)
+const laffittoColors = require('../laffitto/theme/colors');
 
 const chatwootAppColors = {
   ...blackA,
@@ -21,6 +23,7 @@ const chatwootAppColors = {
   ...radixUILightColors,
   ...radixUIDarkColors,
   ...callColors,
+  ...laffittoColors,
 };
 
 export const twConfig = {

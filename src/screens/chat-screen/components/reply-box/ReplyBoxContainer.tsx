@@ -88,6 +88,7 @@ import { selectAssignableParticipantsByInboxId } from '@/store/assignable-agent/
 import { AudioRecorder } from '../audio-recorder/AudioRecorder';
 import { VoiceRecordButton } from './buttons/VoiceRecordButton';
 import { CopilotButton } from './buttons/CopilotButton';
+import { brand } from '@/config/brand';
 import { ReplyGlassCircle } from './buttons/ReplyGlassCircle';
 import { ReplySendOrMicButton } from './buttons/ReplySendOrMicButton';
 import { CopilotReplyMenu } from './CopilotReplyMenu';
@@ -657,21 +658,24 @@ const BottomSheetContent = () => {
                   </ReplyGlassCircle>
                 </AddAttachmentMenu>
               )}
-              {isGenerating ? (
-                <CopilotButton isThinking glass disabled />
-              ) : (
-                <CopilotReplyMenu
-                  editorContent={messageContent}
-                  editorMode={replyEditorMode}
-                  onSelectAction={handleCopilotAction}>
-                  <ReplyGlassCircle>
-                    <Icon
-                      icon={<SparkleIcon stroke={tailwind.color('text-gray-950')} />}
-                      size={22}
-                    />
-                  </ReplyGlassCircle>
-                </CopilotReplyMenu>
-              )}
+              {
+                /* Laffitto: Copilot desligado (D7) */ !brand.features
+                  .copilot ? null : isGenerating ? (
+                  <CopilotButton isThinking glass disabled />
+                ) : (
+                  <CopilotReplyMenu
+                    editorContent={messageContent}
+                    editorMode={replyEditorMode}
+                    onSelectAction={handleCopilotAction}>
+                    <ReplyGlassCircle>
+                      <Icon
+                        icon={<SparkleIcon stroke={tailwind.color('text-gray-950')} />}
+                        size={22}
+                      />
+                    </ReplyGlassCircle>
+                  </CopilotReplyMenu>
+                )
+              }
               <View style={tailwind.style('flex-1')} />
               {canTogglePrivate ? (
                 <Pressable
@@ -774,24 +778,31 @@ const BottomSheetContent = () => {
                 glass={iosStyle}
               />
             )}
-            {iosStyle && !isCopilotActive && !isGenerating ? (
-              <CopilotReplyMenu
-                editorContent={messageContent}
-                editorMode={replyEditorMode}
-                onSelectAction={handleCopilotAction}>
-                <ReplyGlassCircle>
-                  <Icon icon={<SparkleIcon stroke={tailwind.color('text-gray-950')} />} size={22} />
-                </ReplyGlassCircle>
-              </CopilotReplyMenu>
-            ) : (
-              <CopilotButton
-                isActive={isCopilotMenuOpen || isCopilotActive}
-                isThinking={isGenerating}
-                onPress={isCopilotActive ? undefined : handleToggleCopilotMenu}
-                disabled={isCopilotActive}
-                glass={iosStyle}
-              />
-            )}
+            {
+              /* Laffitto: Copilot desligado (D7) */ !brand.features.copilot ? null : iosStyle &&
+                !isCopilotActive &&
+                !isGenerating ? (
+                <CopilotReplyMenu
+                  editorContent={messageContent}
+                  editorMode={replyEditorMode}
+                  onSelectAction={handleCopilotAction}>
+                  <ReplyGlassCircle>
+                    <Icon
+                      icon={<SparkleIcon stroke={tailwind.color('text-gray-950')} />}
+                      size={22}
+                    />
+                  </ReplyGlassCircle>
+                </CopilotReplyMenu>
+              ) : (
+                <CopilotButton
+                  isActive={isCopilotMenuOpen || isCopilotActive}
+                  isThinking={isGenerating}
+                  onPress={isCopilotActive ? undefined : handleToggleCopilotMenu}
+                  disabled={isCopilotActive}
+                  glass={iosStyle}
+                />
+              )
+            }
             {isCopilotActive ? (
               <>
                 <CopilotInputBar

@@ -1,6 +1,16 @@
 import type { Inbox } from '@/types/Inbox';
 import { buildContactCallOptions } from '../contactCallOptions';
 
+// O App Staff Laffitto desliga chamadas (brand.features.calls = false). Aqui o
+// comportamento do Upstream continua sendo testado com o recurso ligado.
+jest.mock('@/config/brand', () => {
+  const actual = jest.requireActual('@/config/brand');
+  return {
+    ...actual,
+    brand: { ...actual.brand, features: { ...actual.brand.features, calls: true } },
+  };
+});
+
 const inbox = (overrides: Partial<Inbox>): Inbox => ({
   id: 1,
   avatarUrl: '',

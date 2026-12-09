@@ -1,5 +1,6 @@
 import { INBOX_TYPES, INBOX_FEATURES, VOICE_CALL_PROVIDERS } from '@/constants';
 import { Inbox } from '@/types/Inbox';
+import { brand } from '@/config/brand';
 
 // This is a single source of truth for inbox features
 // This is used to check if a feature is available for a particular inbox or not
@@ -102,6 +103,8 @@ export const inboxSupportsReplyTo = (inbox: Inbox | undefined) => {
 };
 
 export const getVoiceCallProvider = (inbox: Inbox | undefined) => {
+  // App Staff Laffitto: chamadas de voz desligadas (D7); todas as entradas de chamada passam aqui.
+  if (!brand.features.calls) return null;
   if (!inbox?.voiceEnabled) return null;
   if (inbox.channelType === INBOX_TYPES.TWILIO) return VOICE_CALL_PROVIDERS.TWILIO;
   if (inbox.channelType === INBOX_TYPES.WHATSAPP) return VOICE_CALL_PROVIDERS.WHATSAPP;

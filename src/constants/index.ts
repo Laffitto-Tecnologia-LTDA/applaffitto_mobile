@@ -1,3 +1,4 @@
+import { brand } from '@/config/brand';
 export const SCREENS = {
   LOGIN: 'Login',
   CONFIG_URL: 'ConfigureURL',
@@ -203,7 +204,7 @@ export const URL_REGEX = {
   CONVERSATION: 'app/accounts/[-0-9]+/conversations/[-0-9]',
 };
 
-export const SSO_CALLBACK_URL = 'chatwootapp://auth/saml';
+export const SSO_CALLBACK_URL = `${brand.scheme}://auth/saml`;
 
 export const CONVERSATION_TOGGLE_STATUS = {
   open: 'RESOLVE',

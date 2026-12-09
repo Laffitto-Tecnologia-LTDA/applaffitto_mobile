@@ -1,17 +1,19 @@
 import { ConfigContext, ExpoConfig } from 'expo/config';
+// eslint-disable-next-line @typescript-eslint/no-require-imports
+const { brand } = require('./brand.config');
 
 export default ({ config }: ConfigContext): ExpoConfig => {
   return {
-    name: 'Chatwoot',
-    slug: process.env.EXPO_PUBLIC_APP_SLUG || 'chatwoot-mobile',
-    version: '4.11.7',
+    name: brand.appName,
+    slug: process.env.EXPO_PUBLIC_APP_SLUG || 'applaffitto-mobile',
+    version: brand.version,
     orientation: 'portrait',
-    icon: './assets/icon.png',
+    icon: './assets/laffitto/icon.png',
     userInterfaceStyle: 'automatic',
-    scheme: 'chatwootapp',
+    scheme: brand.scheme,
     ios: {
       supportsTablet: true,
-      bundleIdentifier: 'com.chatwoot.app',
+      bundleIdentifier: brand.iosBundleIdentifier,
       infoPlist: {
         NSCameraUsageDescription:
           'This app requires access to the camera to upload images and videos.',
@@ -27,41 +29,27 @@ export default ({ config }: ConfigContext): ExpoConfig => {
       // Please use the relative path to the google-services.json file
       googleServicesFile: process.env.EXPO_PUBLIC_IOS_GOOGLE_SERVICES_FILE,
       entitlements: { 'aps-environment': 'production' },
-      associatedDomains: ['applinks:app.chatwoot.com'],
     },
     android: {
-      adaptiveIcon: { foregroundImage: './assets/adaptive-icon.png', backgroundColor: '#ffffff' },
-      package: 'com.chatwoot.app',
+      adaptiveIcon: {
+        foregroundImage: './assets/laffitto/adaptive-icon.png',
+        backgroundColor: '#B7DEF0',
+      },
+      package: brand.androidPackage,
+      versionCode: brand.androidVersionCode,
       permissions: [
         'android.permission.CAMERA',
         'android.permission.RECORD_AUDIO',
         'android.permission.POST_NOTIFICATIONS',
-        'android.permission.USE_FULL_SCREEN_INTENT',
-        'android.permission.FOREGROUND_SERVICE',
-        'android.permission.FOREGROUND_SERVICE_MICROPHONE',
-        'android.permission.MANAGE_OWN_CALLS',
       ],
       // Please use the relative path to the google-services.json file
       googleServicesFile: process.env.EXPO_PUBLIC_ANDROID_GOOGLE_SERVICES_FILE,
       intentFilters: [
         {
           action: 'VIEW',
-          autoVerify: true,
           data: [
             {
-              scheme: 'https',
-              host: 'app.chatwoot.com',
-              pathPrefix: '/app/accounts/',
-              pathPattern: '/*/conversations/*',
-            },
-          ],
-          category: ['BROWSABLE', 'DEFAULT'],
-        },
-        {
-          action: 'VIEW',
-          data: [
-            {
-              scheme: 'chatwootapp',
+              scheme: brand.scheme,
             },
           ],
           category: ['BROWSABLE', 'DEFAULT'],
@@ -74,7 +62,6 @@ export default ({ config }: ConfigContext): ExpoConfig => {
         storybookEnabled: process.env.EXPO_STORYBOOK_ENABLED,
       },
     },
-    owner: 'chatwoot',
     plugins: [
       'expo-font',
       'expo-image',
@@ -82,7 +69,7 @@ export default ({ config }: ConfigContext): ExpoConfig => {
       [
         'expo-splash-screen',
         {
-          image: './assets/splash.png',
+          image: './assets/laffitto/splash.png',
           resizeMode: 'contain',
           backgroundColor: '#ffffff',
           enableFullScreenImage_legacy: true,
@@ -92,14 +79,6 @@ export default ({ config }: ConfigContext): ExpoConfig => {
         'react-native-permissions',
         {
           iosPermissions: ['Camera', 'PhotoLibrary', 'MediaLibrary', 'Notifications', 'Microphone'],
-        },
-      ],
-      [
-        '@sentry/react-native',
-        {
-          url: 'https://sentry.io/',
-          project: process.env.EXPO_PUBLIC_SENTRY_PROJECT_NAME,
-          organization: process.env.EXPO_PUBLIC_SENTRY_ORG_NAME,
         },
       ],
       'expo-web-browser',
@@ -125,6 +104,7 @@ export default ({ config }: ConfigContext): ExpoConfig => {
       './with-notifee-maven-repo.js',
       './with-ios-modular-headers.js',
       './with-ios-scene-lifecycle.js',
+      './with-laffitto-android.js',
     ],
   };
 };
