@@ -14,6 +14,8 @@ import { appReducer } from '@/store/reducers';
 import { setStore } from './storeAccessor';
 import { contactListenerMiddleware } from './contact/contactListener';
 import { callListenerMiddleware } from './call/callListener';
+// Camada Laffitto (docs/adr/0003)
+import { corePushListenerMiddleware } from '@/laffitto/push/corePushListener';
 import { repairPersistedConversations } from './conversation/conversationPersistUtils';
 import { setSentryUser } from '@/utils/sentryUtils';
 import {
@@ -48,6 +50,7 @@ const persistConfig = {
 const middlewares: Middleware[] = [
   contactListenerMiddleware.middleware,
   callListenerMiddleware.middleware,
+  corePushListenerMiddleware.middleware,
 ];
 
 const rootReducer = (state: ReturnType<typeof appReducer>, action: AnyAction) => {

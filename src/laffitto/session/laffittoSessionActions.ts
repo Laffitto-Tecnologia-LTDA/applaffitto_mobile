@@ -110,7 +110,11 @@ export const switchTenant =
 /** Encerra a sessão do Core. A do Chatwoot é encerrada pelo logout do Upstream. */
 export const signOut =
   (api: CoreApi = defaultCoreApi): LaffittoThunk =>
-  async dispatch => {
+  async (dispatch, getState) => {
+    const pushToken = getState().settings?.pushToken;
+    if (pushToken) {
+      await api.unsubscribePush(pushToken).catch(() => undefined);
+    }
     try {
       await api.logout();
     } catch {

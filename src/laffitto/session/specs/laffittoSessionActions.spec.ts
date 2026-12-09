@@ -47,6 +47,8 @@ const fakeApi = (overrides: Partial<CoreApi> = {}): CoreApi => ({
   }),
   logout: jest.fn().mockResolvedValue({}),
   forgotPassword: jest.fn(),
+  subscribePush: jest.fn().mockResolvedValue({}),
+  unsubscribePush: jest.fn().mockResolvedValue({}),
   ...overrides,
 });
 
@@ -192,6 +194,19 @@ describe('signOut', () => {
     await signOut(api)(store.dispatch, store.getState);
 
     expect(store.getState().laffitto).toEqual(initialLaffittoSessionState);
+  });
+});
+
+describe('signOut com push', () => {
+  it('cancela no Core a inscrição de push do aparelho', async () => {
+    const api = fakeApi();
+    const store = makeStore();
+    const getState = () => ({ ...store.getState(), settings: { pushToken: 'fcm-1' } });
+
+    await signOut(api)(store.dispatch, getState);
+
+    expect(api.unsubscribePush).toHaveBeenCalledWith('fcm-1');
+    expect(api.logout).toHaveBeenCalled();
   });
 });
 

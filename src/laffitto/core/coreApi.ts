@@ -63,6 +63,10 @@ export const createCoreApi = (baseUrl: string = brand.coreApiUrl, fetchImpl: Fet
     chatwootSession: () =>
       request<ChatwootSessionResponse>('/mobile/chatwoot-session', { method: 'POST' }),
     logout: () => request<unknown>('/auth/logout', { method: 'POST' }),
+    subscribePush: (token: string, platform: 'android' | 'ios') =>
+      request<unknown>('/push/subscriptions', { method: 'POST', body: { token, platform } }),
+    unsubscribePush: (token: string) =>
+      request<unknown>('/push/subscriptions', { method: 'DELETE', body: { token } }),
     forgotPassword: (email: string) =>
       request<{ success: true; message: string }>('/auth/forgot-password', {
         method: 'POST',
